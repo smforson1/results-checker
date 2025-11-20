@@ -1,13 +1,21 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { checkResult } from "@/app/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowRight, KeyRound, User } from "lucide-react";
+import { ArrowRight, KeyRound, User, Calendar } from "lucide-react";
 
 const initialState = {
   message: "",
@@ -25,7 +33,7 @@ function SubmitButton() {
 }
 
 export default function CheckResultForm() {
-  const [state, formAction] = useFormState(checkResult, initialState);
+  const [state, formAction] = useActionState(checkResult, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -76,6 +84,44 @@ export default function CheckResultForm() {
             {state.errors.pin[0]}
           </p>
         )}
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <Label htmlFor="semester">Semester</Label>
+          <Select name="semester" required>
+            <SelectTrigger id="semester">
+              <SelectValue placeholder="Select semester" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="first">First Semester</SelectItem>
+              <SelectItem value="second">Second Semester</SelectItem>
+            </SelectContent>
+          </Select>
+          {state?.errors?.semester && (
+            <p className="text-sm font-medium text-destructive">
+              {state.errors.semester[0]}
+            </p>
+          )}
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="year">Academic Year</Label>
+          <Select name="year" required>
+            <SelectTrigger id="year">
+              <SelectValue placeholder="Select year" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="2024-2025">2024/2025</SelectItem>
+              <SelectItem value="2023-2024">2023/2024</SelectItem>
+              <SelectItem value="2022-2023">2022/2023</SelectItem>
+              <SelectItem value="2021-2022">2021/2022</SelectItem>
+            </SelectContent>
+          </Select>
+          {state?.errors?.year && (
+            <p className="text-sm font-medium text-destructive">
+              {state.errors.year[0]}
+            </p>
+          )}
+        </div>
       </div>
       <SubmitButton />
     </form>

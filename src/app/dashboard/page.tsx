@@ -1,3 +1,5 @@
+'use client';
+
 import { mockStudentData } from '@/lib/data';
 import StudentInfo from '@/components/dashboard/StudentInfo';
 import ResultsTable from '@/components/dashboard/ResultsTable';
@@ -5,15 +7,25 @@ import AIPersonalization from '@/components/dashboard/AIPersonalization';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Download, Printer } from 'lucide-react';
-import { Suspense } from 'react';
+import { Suspense, useRef } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { generatePdf } from '@/lib/pdf';
 
 export default function DashboardPage() {
   const studentData = mockStudentData;
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  const handlePrint = () => {
+    window.print();
+  };
+
+  const handleDownloadPdf = () => {
+    generatePdf(resultsRef.current);
+  };
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-      <Card className="shadow-lg">
+      <Card className="shadow-lg" ref={resultsRef}>
         <CardContent className="p-6">
           <StudentInfo student={studentData} />
           
@@ -39,11 +51,11 @@ export default function DashboardPage() {
           </div>
           
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-end">
-            <Button variant="outline">
+            <Button variant="outline" onClick={handlePrint}>
               <Printer className="mr-2 h-4 w-4" />
               Print Result
             </Button>
-            <Button>
+            <Button onClick={handleDownloadPdf}>
               <Download className="mr-2 h-4 w-4" />
               Download PDF
             </Button>
@@ -51,11 +63,11 @@ export default function DashboardPage() {
         </CardContent>
       </Card>
       
-      <div className="mt-12">
+          {/* <div className="mt-12">
         <Suspense fallback={<AIPersonalizationSkeleton />}>
           <AIPersonalization student={studentData} />
         </Suspense>
-      </div>
+      </div> */}
     </div>
   );
 }
